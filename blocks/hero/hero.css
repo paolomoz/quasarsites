@@ -1,37 +1,141 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
+main .hero {
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  overflow: hidden;
 }
 
-.hero {
-  position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
-}
-
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
-}
-
-.hero img {
-  object-fit: cover;
+main .hero picture {
+  order: -1;
   width: 100%;
   height: 100%;
 }
 
+main .hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+main .hero > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 1rem;
+  gap: 1rem;
+}
+
+main .hero h1 {
+  font-family: var(--heading-font-family);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--text-color);
+}
+
+main .hero h2 {
+  font-family: var(--body-font-family);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--text-color);
+}
+
+main .hero .button-container {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+main .hero a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--body-font-family);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0.25rem;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+main .hero a.button.primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+main .hero a.button.primary:hover {
+  background-color: var(--link-hover-color);
+  color: white;
+}
+
+main .hero a.button.secondary {
+  background-color: transparent;
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+main .hero a.button.secondary:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+@media (width >= 600px) {
+  main .hero {
+    flex-direction: row;
+    min-height: 600px;
+    gap: 2rem;
+  }
+
+  main .hero picture {
+    order: 0;
+    flex: 1;
+    height: auto;
+  }
+
+  main .hero > div {
+    flex: 1;
+    padding: 3rem 2rem;
+  }
+
+  main .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  main .hero h2 {
+    font-size: 1.125rem;
+  }
+}
+
 @media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
+  main .hero {
+    min-height: 700px;
+    gap: 3rem;
+  }
+
+  main .hero > div {
+    padding: 4rem 3rem;
+  }
+
+  main .hero h1 {
+    font-size: 3.5rem;
+  }
+
+  main .hero h2 {
+    font-size: 1.25rem;
+  }
+
+  main .hero a.button {
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
   }
 }

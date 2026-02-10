@@ -1,171 +1,137 @@
-import { getMetadata } from '../../scripts/aem.js';
-import { loadFragment } from '../fragment/fragment.js';
-
-// media query match that indicates mobile/tablet width
-const isDesktop = window.matchMedia('(min-width: 900px)');
-
-function closeOnEscape(e) {
-  if (e.code === 'Escape') {
-    const nav = document.getElementById('nav');
-    const navSections = nav.querySelector('.nav-sections');
-    if (!navSections) return;
-    const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
-    if (navSectionExpanded && isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleAllNavSections(navSections);
-      navSectionExpanded.focus();
-    } else if (!isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleMenu(nav, navSections);
-      nav.querySelector('button').focus();
-    }
-  }
-}
-
-function closeOnFocusLost(e) {
-  const nav = e.currentTarget;
-  if (!nav.contains(e.relatedTarget)) {
-    const navSections = nav.querySelector('.nav-sections');
-    if (!navSections) return;
-    const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
-    if (navSectionExpanded && isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleAllNavSections(navSections, false);
-    } else if (!isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleMenu(nav, navSections, false);
-    }
-  }
-}
-
-function openOnKeydown(e) {
-  const focused = document.activeElement;
-  const isNavDrop = focused.className === 'nav-drop';
-  if (isNavDrop && (e.code === 'Enter' || e.code === 'Space')) {
-    const dropExpanded = focused.getAttribute('aria-expanded') === 'true';
-    // eslint-disable-next-line no-use-before-define
-    toggleAllNavSections(focused.closest('.nav-sections'));
-    focused.setAttribute('aria-expanded', dropExpanded ? 'false' : 'true');
-  }
-}
-
-function focusNavSection() {
-  document.activeElement.addEventListener('keydown', openOnKeydown);
-}
+import { createOptimizedPicture, loadCSS } from '../../scripts/aem.js';
 
 /**
- * Toggles all nav sections
- * @param {Element} sections The container element
- * @param {Boolean} expanded Whether the element should be expanded or collapsed
- */
-function toggleAllNavSections(sections, expanded = false) {
-  if (!sections) return;
-  sections.querySelectorAll('.nav-sections .default-content-wrapper > ul > li').forEach((section) => {
-    section.setAttribute('aria-expanded', expanded);
-  });
-}
-
-/**
- * Toggles the entire nav
- * @param {Element} nav The container element
- * @param {Element} navSections The nav sections within the container element
- * @param {*} forceExpanded Optional param to force nav expand behavior when not null
- */
-function toggleMenu(nav, navSections, forceExpanded = null) {
-  const expanded = forceExpanded !== null ? !forceExpanded : nav.getAttribute('aria-expanded') === 'true';
-  const button = nav.querySelector('.nav-hamburger button');
-  document.body.style.overflowY = (expanded || isDesktop.matches) ? '' : 'hidden';
-  nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-  toggleAllNavSections(navSections, expanded || isDesktop.matches ? 'false' : 'true');
-  button.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
-  // enable nav dropdown keyboard accessibility
-  if (navSections) {
-    const navDrops = navSections.querySelectorAll('.nav-drop');
-    if (isDesktop.matches) {
-      navDrops.forEach((drop) => {
-        if (!drop.hasAttribute('tabindex')) {
-          drop.setAttribute('tabindex', 0);
-          drop.addEventListener('focus', focusNavSection);
-        }
-      });
-    } else {
-      navDrops.forEach((drop) => {
-        drop.removeAttribute('tabindex');
-        drop.removeEventListener('focus', focusNavSection);
-      });
-    }
-  }
-
-  // enable menu collapse on escape keypress
-  if (!expanded || isDesktop.matches) {
-    // collapse menu on escape press
-    window.addEventListener('keydown', closeOnEscape);
-    // collapse menu on focus lost
-    nav.addEventListener('focusout', closeOnFocusLost);
-  } else {
-    window.removeEventListener('keydown', closeOnEscape);
-    nav.removeEventListener('focusout', closeOnFocusLost);
-  }
-}
-
-/**
- * loads and decorates the header, mainly the nav
- * @param {Element} block The header block element
+ * decorate the header block
+ * @param {Element} block the block
  */
 export default async function decorate(block) {
-  // load nav as fragment
-  const navMeta = getMetadata('nav');
-  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
-  const fragment = await loadFragment(navPath);
+  // Load header CSS
+  await loadCSS(`${window.hlx.codeBasePath}/blocks/header/header.css`);
 
-  // decorate nav DOM
-  block.textContent = '';
-  const nav = document.createElement('nav');
-  nav.id = 'nav';
-  while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
+  const rows = block.querySelectorAll(':scope > div');
 
-  const classes = ['brand', 'sections', 'tools'];
-  classes.forEach((c, i) => {
-    const section = nav.children[i];
-    if (section) section.classList.add(`nav-${c}`);
-  });
+  // Structure: Row 1 = Logo/Brand, Row 2 = Nav items, Row 3 = Shopping links (optional)
+  const headerWrapper = document.createElement('div');
+  headerWrapper.className = 'header-wrapper';
 
-  const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
-  if (brandLink) {
-    brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
-  }
+  const topBar = document.createElement('div');
+  topBar.className = 'header-top';
 
-  const navSections = nav.querySelector('.nav-sections');
-  if (navSections) {
-    navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
-      if (navSection.querySelector('ul')) navSection.classList.add('nav-drop');
-      navSection.addEventListener('click', () => {
-        if (isDesktop.matches) {
-          const expanded = navSection.getAttribute('aria-expanded') === 'true';
-          toggleAllNavSections(navSections);
-          navSection.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-        }
-      });
+  // Process logo/brand (first row)
+  if (rows[0]) {
+    const brandRow = rows[0];
+    const brand = document.createElement('div');
+    brand.className = 'header-brand';
+
+    const brandContent = brandRow.querySelectorAll(':scope > *');
+    brandContent.forEach((item) => {
+      // Handle images as logo
+      if (item.querySelector('img')) {
+        const img = item.querySelector('img');
+        const picture = createOptimizedPicture(img.src, img.alt || 'Logo', false, [{ width: '200' }]);
+        brand.append(picture);
+      } else if (item.textContent.trim()) {
+        // Handle text brand
+        const brandText = document.createElement('span');
+        brandText.className = 'brand-text';
+        brandText.textContent = item.textContent.trim();
+        brand.append(brandText);
+      }
     });
+
+    topBar.append(brand);
   }
 
-  // hamburger for mobile
-  const hamburger = document.createElement('div');
-  hamburger.classList.add('nav-hamburger');
-  hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="Open navigation">
-      <span class="nav-hamburger-icon"></span>
-    </button>`;
-  hamburger.addEventListener('click', () => toggleMenu(nav, navSections));
-  nav.prepend(hamburger);
-  nav.setAttribute('aria-expanded', 'false');
-  // prevent mobile nav behavior on window resize
-  toggleMenu(nav, navSections, isDesktop.matches);
-  isDesktop.addEventListener('change', () => toggleMenu(nav, navSections, isDesktop.matches));
+  // Process navigation menu (second row)
+  if (rows[1]) {
+    const navRow = rows[1];
+    const nav = document.createElement('nav');
+    nav.className = 'header-nav';
 
-  const navWrapper = document.createElement('div');
-  navWrapper.className = 'nav-wrapper';
-  navWrapper.append(nav);
-  block.append(navWrapper);
+    const navItems = navRow.querySelectorAll(':scope > *');
+    const navList = document.createElement('ul');
+    navList.className = 'nav-list';
+
+    navItems.forEach((item) => {
+      const li = document.createElement('li');
+      li.className = 'nav-item';
+
+      const link = item.querySelector('a');
+      if (link) {
+        const navLink = document.createElement('a');
+        navLink.href = link.href;
+        navLink.className = 'nav-link';
+        navLink.textContent = link.textContent;
+        li.append(navLink);
+      } else if (item.textContent.trim()) {
+        li.textContent = item.textContent.trim();
+      }
+
+      navList.append(li);
+    });
+
+    nav.append(navList);
+    topBar.append(nav);
+  }
+
+  headerWrapper.append(topBar);
+
+  // Process shopping/utility links (third row, optional)
+  if (rows[2]) {
+    const utilityRow = rows[2];
+    const utilities = document.createElement('div');
+    utilities.className = 'header-utilities';
+
+    const utilityItems = utilityRow.querySelectorAll(':scope > *');
+    const utilityList = document.createElement('ul');
+    utilityList.className = 'utility-list';
+
+    utilityItems.forEach((item) => {
+      const li = document.createElement('li');
+      li.className = 'utility-item';
+
+      const link = item.querySelector('a');
+      if (link) {
+        const utilLink = document.createElement('a');
+        utilLink.href = link.href;
+        utilLink.className = 'utility-link';
+        utilLink.textContent = link.textContent;
+        li.append(utilLink);
+      } else if (item.textContent.trim()) {
+        li.textContent = item.textContent.trim();
+      }
+
+      utilityList.append(li);
+    });
+
+    utilities.append(utilityList);
+    headerWrapper.append(utilities);
+  }
+
+  // Handle mobile menu toggle
+  const menuToggle = document.createElement('button');
+  menuToggle.className = 'header-menu-toggle';
+  menuToggle.setAttribute('aria-label', 'Toggle navigation menu');
+  menuToggle.innerHTML = '<span></span><span></span><span></span>';
+
+  const nav = headerWrapper.querySelector('.header-nav');
+  if (nav) {
+    menuToggle.addEventListener('click', () => {
+      nav.classList.toggle('open');
+      menuToggle.classList.toggle('open');
+    });
+
+    topBar.append(menuToggle);
+  }
+
+  // Handle variants
+  if (block.classList.contains('dark')) {
+    headerWrapper.classList.add('dark');
+  }
+
+  if (block.classList.contains('sticky')) {
+    headerWrapper.classList.add('sticky');
+  }
+
+  block.replaceChildren(headerWrapper);
 }

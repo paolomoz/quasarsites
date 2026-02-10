@@ -1,0 +1,140 @@
+main .accordion {
+  max-width: var(--max-content-width);
+  margin-inline: auto;
+  padding-inline: var(--inline-section-padding);
+}
+
+main .accordion .accordion-item {
+  border-bottom: 1px solid var(--light-color);
+  padding-block: 1rem;
+}
+
+main .accordion .accordion-item:first-child {
+  padding-block-start: 0;
+}
+
+main .accordion .accordion-item:last-child {
+  border-bottom: none;
+  padding-block-end: 0;
+}
+
+main .accordion .accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-s);
+  color: var(--text-color);
+  text-align: start;
+  width: 100%;
+  transition: color 0.2s ease;
+}
+
+main .accordion .accordion-header:hover {
+  color: var(--primary-color);
+}
+
+main .accordion .accordion-header::after {
+  content: '';
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: currentcolor;
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+main .accordion .accordion-header:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+main .accordion .accordion-item.expanded .accordion-header::after {
+  transform: rotate(45deg);
+}
+
+main .accordion .accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+main .accordion .accordion-item.expanded .accordion-body {
+  max-height: 500px;
+}
+
+main .accordion .accordion-body-content {
+  padding-block: 1rem;
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+main .accordion .accordion-body-content p {
+  margin: 0 0 1rem 0;
+}
+
+main .accordion .accordion-body-content p:last-child {
+  margin-bottom: 0;
+}
+
+main .accordion .accordion-body-content a:any-link {
+  color: var(--link-color);
+  text-decoration: underline;
+}
+
+main .accordion .accordion-body-content a:hover {
+  color: var(--link-hover-color);
+}
+
+main .accordion .accordion-body-content ul,
+main .accordion .accordion-body-content ol {
+  margin: 0 0 1rem 1.5rem;
+  padding: 0;
+}
+
+main .accordion .accordion-body-content li {
+  margin-block-end: 0.5rem;
+}
+
+@media (width >= 600px) {
+  main .accordion .accordion-header {
+    padding: 1.25rem 0;
+    font-size: var(--heading-font-size-m);
+  }
+
+  main .accordion .accordion-body-content {
+    padding-block: 1.25rem;
+  }
+}
+
+@media (width >= 900px) {
+  main .accordion {
+    padding-inline: 0;
+  }
+
+  main .accordion .accordion-item {
+    padding-block: 1.5rem;
+  }
+
+  main .accordion .accordion-item:first-child {
+    padding-block-start: 0;
+  }
+
+  main .accordion .accordion-header {
+    padding: 1.5rem 0;
+    font-size: var(--heading-font-size-l);
+  }
+
+  main .accordion .accordion-body-content {
+    padding-block: 1.5rem;
+    font-size: var(--body-font-size-l);
+  }
+}

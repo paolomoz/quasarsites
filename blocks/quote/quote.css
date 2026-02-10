@@ -1,0 +1,88 @@
+main .quote {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  border-inline-start: 4px solid var(--primary-color);
+}
+
+main .quote .quote-text {
+  font-family: var(--body-font-family);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-style: italic;
+  color: var(--text-color);
+}
+
+main .quote .quote-text::before {
+  content: '"';
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-inline-end: 0.25rem;
+}
+
+main .quote .quote-attribution {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+main .quote .quote-author {
+  font-family: var(--heading-font-family);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-color);
+}
+
+main .quote .quote-role {
+  font-family: var(--body-font-family);
+  font-size: 0.875rem;
+  color: var(--text-color);
+  opacity: 0.75;
+}
+
+main .quote .quote-image {
+  display: none;
+}
+
+@media (width >= 600px) {
+  main .quote {
+    padding: 2rem;
+    gap: 2rem;
+  }
+
+  main .quote .quote-text {
+    font-size: 1.25rem;
+  }
+
+  main .quote .quote-attribution {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  main .quote .quote-image {
+    display: block;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+}
+
+@media (width >= 900px) {
+  main .quote {
+    padding: 3rem;
+    gap: 2.5rem;
+  }
+
+  main .quote .quote-text {
+    font-size: 1.5rem;
+    line-height: 1.8;
+  }
+}
