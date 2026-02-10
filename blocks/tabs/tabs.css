@@ -1,0 +1,144 @@
+main .tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+main .tabs .tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--card-border);
+}
+
+main .tabs .tabs-list-item {
+  margin: 0;
+  padding: 0;
+}
+
+main .tabs .tabs-list-button {
+  display: block;
+  padding: 1rem;
+  margin: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 200ms ease;
+  border-bottom: 3px solid transparent;
+  position: relative;
+  bottom: -1px;
+}
+
+main .tabs .tabs-list-button:hover {
+  color: var(--accent-color);
+  background-color: var(--light-color);
+}
+
+main .tabs .tabs-list-button.active {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+}
+
+main .tabs .tabs-panel {
+  display: none;
+  padding: 1.5rem 0;
+}
+
+main .tabs .tabs-panel.active {
+  display: block;
+  animation: fadeIn 200ms ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+main .tabs .tabs-panel h3 {
+  font-family: var(--heading-font-family);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin: 0 0 1rem 0;
+}
+
+main .tabs .tabs-panel p {
+  font-family: var(--body-font-family);
+  font-size: 1rem;
+  color: var(--text-color);
+  margin: 0 0 1rem 0;
+  line-height: 1.6;
+}
+
+main .tabs .tabs-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+main .tabs .tabs-panel li {
+  margin: 0.5rem 0;
+  padding-inline-start: 1.5rem;
+  position: relative;
+}
+
+main .tabs .tabs-panel li::before {
+  content: '•';
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--accent-color);
+}
+
+main .tabs .tabs-panel a:any-link {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+main .tabs .tabs-panel a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+@media (width >= 600px) {
+  main .tabs .tabs-list-button {
+    padding: 1rem 1.5rem;
+  }
+
+  main .tabs .tabs-panel {
+    padding: 2rem 0;
+  }
+
+  main .tabs .tabs-panel h3 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (width >= 900px) {
+  main .tabs .tabs-list-button {
+    padding: 1.25rem 2rem;
+    font-size: 1.0625rem;
+  }
+
+  main .tabs .tabs-panel {
+    padding: 2.5rem 0;
+  }
+
+  main .tabs .tabs-panel h3 {
+    font-size: 1.75rem;
+  }
+
+  main .tabs .tabs-panel p {
+    font-size: 1.0625rem;
+  }
+}

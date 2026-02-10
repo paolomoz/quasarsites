@@ -1,0 +1,125 @@
+main .accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+main .accordion .accordion-item {
+  border-bottom: 1px solid var(--card-border);
+}
+
+main .accordion .accordion-item:first-child {
+  border-top: 1px solid var(--card-border);
+}
+
+main .accordion .accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 1rem;
+  background-color: var(--card-bg);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+main .accordion .accordion-header:hover {
+  background-color: rgb(0 0 0 / 5%);
+}
+
+main .accordion .accordion-header-title {
+  font-family: var(--heading-font-family);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin: 0;
+  flex: 1;
+}
+
+main .accordion .accordion-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-inline-start: 1rem;
+  color: var(--text-color);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+main .accordion .accordion-item.expanded .accordion-icon {
+  transform: rotate(180deg);
+}
+
+main .accordion .accordion-content {
+  display: none;
+  padding: 1.5rem 1rem;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+main .accordion .accordion-item.expanded .accordion-content {
+  display: block;
+}
+
+main .accordion .accordion-content p {
+  margin: 0 0 1rem 0;
+}
+
+main .accordion .accordion-content p:last-child {
+  margin-bottom: 0;
+}
+
+main .accordion .accordion-content a:any-link {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+main .accordion .accordion-content a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+main .accordion .accordion-content ul,
+main .accordion .accordion-content ol {
+  margin: 1rem 0;
+  padding-inline-start: 1.5rem;
+}
+
+main .accordion .accordion-content li {
+  margin-block: 0.5rem;
+}
+
+@media (width >= 600px) {
+  main .accordion .accordion-header {
+    padding: 1.75rem 1.5rem;
+  }
+
+  main .accordion .accordion-header-title {
+    font-size: 1.1rem;
+  }
+
+  main .accordion .accordion-content {
+    padding: 1.75rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+@media (width >= 900px) {
+  main .accordion .accordion-header {
+    padding: 2rem;
+  }
+
+  main .accordion .accordion-header-title {
+    font-size: 1.2rem;
+  }
+
+  main .accordion .accordion-content {
+    padding: 2rem;
+  }
+}

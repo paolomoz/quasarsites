@@ -1,33 +1,113 @@
-.columns > div {
+main .columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-block: 2rem;
+}
+
+main .columns > div {
   display: flex;
   flex-direction: column;
+  gap: 1rem;
 }
 
-.columns img {
-  width: 100%;
+main .columns h2 {
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-m);
+  color: var(--text-color);
+  margin: 0;
+  padding-block: 1rem 0;
+  border-bottom: 2px solid var(--accent-color);
 }
 
-.columns > div > div {
-  order: 1;
+main .columns h3 {
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-s);
+  color: var(--text-color);
+  margin: 0;
+  padding-block: 0.5rem 0;
 }
 
-.columns > div > .columns-img-col {
-  order: 0;
+main .columns p {
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  color: var(--text-color);
+  margin: 0;
+  line-height: 1.6;
 }
 
-.columns > div > .columns-img-col img {
+main .columns ul,
+main .columns ol {
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  color: var(--text-color);
+  margin: 0;
+  padding-inline-start: 1.5rem;
+  line-height: 1.6;
+}
+
+main .columns li {
+  margin-block: 0.5rem;
+}
+
+main .columns a:any-link {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+main .columns a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+main .columns img {
+  max-width: 100%;
+  height: auto;
   display: block;
 }
 
-@media (width >= 900px) {
-  .columns > div {
-    align-items: center;
-    flex-direction: unset;
-    gap: 24px;
+@media (width >= 600px) {
+  main .columns {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    padding-block: 2rem;
   }
 
-  .columns > div > div {
-    flex: 1;
-    order: unset;
+  main .columns > div {
+    padding: 1.5rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+  }
+
+  main .columns h2 {
+    padding-block: 0 1rem;
+    margin-block: 0 0.5rem;
+  }
+}
+
+@media (width >= 900px) {
+  main .columns {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding-block: 3rem;
+  }
+
+  main .columns > div {
+    padding: 2rem;
+  }
+
+  main .columns h2 {
+    font-size: var(--heading-font-size-l);
+    padding-block: 0 1.5rem;
+  }
+
+  main .columns p {
+    font-size: var(--body-font-size-l);
+  }
+
+  main .columns ul,
+  main .columns ol {
+    font-size: var(--body-font-size-l);
   }
 }
