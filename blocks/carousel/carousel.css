@@ -1,0 +1,240 @@
+main .carousel {
+  position: relative;
+  width: 100%;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  overflow: hidden;
+}
+
+main .carousel .carousel-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--dark-color);
+}
+
+main .carousel .carousel-slide {
+  display: none;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+main .carousel .carousel-slide.active {
+  display: block;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+main .carousel .carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+main .carousel .carousel-slide-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem 1rem;
+  background: linear-gradient(to top, rgb(0 0 0 / 80%), transparent);
+}
+
+main .carousel .carousel-slide-title {
+  font-family: var(--heading-font-family);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  color: var(--text-color);
+}
+
+main .carousel .carousel-slide-description {
+  font-family: var(--body-font-family);
+  font-size: 0.875rem;
+  margin: 0;
+  color: rgb(255 255 255 / 85%);
+  line-height: 1.4;
+}
+
+main .carousel .carousel-controls {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  z-index: 10;
+}
+
+main .carousel .carousel-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+main .carousel .carousel-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 40%);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+main .carousel .carousel-dot:hover {
+  background-color: rgb(255 255 255 / 60%);
+}
+
+main .carousel .carousel-dot.active {
+  background-color: var(--accent-primary);
+  width: 1.5rem;
+  border-radius: 0.375rem;
+}
+
+main .carousel .carousel-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 15%);
+  border: 2px solid var(--accent-primary);
+  color: var(--accent-primary);
+  cursor: pointer;
+  font-size: 1.25rem;
+  transition: all 0.3s ease;
+  padding: 0;
+  font-weight: bold;
+}
+
+main .carousel .carousel-button:hover {
+  background-color: var(--accent-primary);
+  color: var(--background-color);
+  transform: scale(1.1);
+}
+
+main .carousel .carousel-button:active {
+  transform: scale(0.95);
+}
+
+main .carousel .carousel-prev {
+  order: 0;
+}
+
+main .carousel .carousel-next {
+  order: 2;
+}
+
+main .carousel .carousel-counter {
+  order: 1;
+  font-family: var(--body-font-family);
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 70%);
+  flex: 1;
+  text-align: center;
+}
+
+main .carousel .carousel-counter .current {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+@media (width >= 600px) {
+  main .carousel .carousel-slide {
+    aspect-ratio: 16 / 9;
+  }
+
+  main .carousel .carousel-slide-content {
+    padding: 2rem 2rem;
+  }
+
+  main .carousel .carousel-slide-title {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  main .carousel .carousel-slide-description {
+    font-size: 1rem;
+    max-width: 80%;
+  }
+
+  main .carousel .carousel-controls {
+    bottom: 2rem;
+    left: 2rem;
+    right: 2rem;
+  }
+
+  main .carousel .carousel-button {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.5rem;
+  }
+
+  main .carousel .carousel-dot {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  main .carousel .carousel-dot.active {
+    width: 2rem;
+  }
+}
+
+@media (width >= 900px) {
+  main .carousel .carousel-slide {
+    aspect-ratio: 21 / 9;
+  }
+
+  main .carousel .carousel-slide-content {
+    padding: 3rem 4rem;
+  }
+
+  main .carousel .carousel-slide-title {
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+  }
+
+  main .carousel .carousel-slide-description {
+    font-size: 1.125rem;
+    max-width: 70%;
+  }
+
+  main .carousel .carousel-controls {
+    bottom: 3rem;
+    left: 3rem;
+    right: 3rem;
+  }
+
+  main .carousel .carousel-button {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.75rem;
+  }
+
+  main .carousel .carousel-dot {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  main .carousel .carousel-dot.active {
+    width: 2.5rem;
+  }
+
+  main .carousel .carousel-counter {
+    font-size: 1rem;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

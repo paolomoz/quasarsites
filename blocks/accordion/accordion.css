@@ -1,0 +1,162 @@
+main .accordion {
+  width: 100%;
+}
+
+main .accordion .accordion-item {
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  margin-bottom: 0;
+}
+
+main .accordion .accordion-item:last-child {
+  border-bottom: none;
+}
+
+main .accordion .accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 1rem;
+  background-color: var(--light-color);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-s);
+  color: var(--text-color);
+  font-weight: 600;
+  border: none;
+  width: 100%;
+  text-align: left;
+  gap: 1rem;
+}
+
+main .accordion .accordion-header:hover {
+  background-color: rgb(26 26 46 / 80%);
+}
+
+main .accordion .accordion-header.active {
+  background-color: var(--accent-primary);
+  color: var(--dark-color);
+}
+
+main .accordion .accordion-header.active:hover {
+  background-color: rgb(0 217 255 / 90%);
+}
+
+main .accordion .accordion-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+main .accordion .accordion-header.active .accordion-toggle {
+  transform: rotate(180deg);
+}
+
+main .accordion .accordion-toggle::before {
+  content: '';
+  display: block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+main .accordion .accordion-body {
+  display: none;
+  padding: 1.5rem 1rem;
+  background-color: var(--background-color);
+  border-top: 1px solid rgb(255 255 255 / 10%);
+}
+
+main .accordion .accordion-body.active {
+  display: block;
+  animation: slideDown 0.3s ease;
+}
+
+main .accordion .accordion-body p {
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  color: var(--text-color);
+  line-height: 1.6;
+  margin: 0 0 1rem 0;
+}
+
+main .accordion .accordion-body p:last-child {
+  margin-bottom: 0;
+}
+
+main .accordion .accordion-body a:any-link {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+main .accordion .accordion-body a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+main .accordion .accordion-body ul,
+main .accordion .accordion-body ol {
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  color: var(--text-color);
+  margin: 0 0 1rem 1.5rem;
+  padding: 0;
+  line-height: 1.6;
+}
+
+main .accordion .accordion-body li {
+  margin-bottom: 0.5rem;
+}
+
+main .accordion .accordion-body li:last-child {
+  margin-bottom: 0;
+}
+
+@media (width >= 600px) {
+  main .accordion .accordion-header {
+    padding: 1.5rem 1.5rem;
+    font-size: var(--heading-font-size-m);
+  }
+
+  main .accordion .accordion-body {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (width >= 900px) {
+  main .accordion .accordion-header {
+    padding: 1.75rem 2rem;
+  }
+
+  main .accordion .accordion-body {
+    padding: 2.5rem 2rem;
+  }
+
+  main .accordion .accordion-body p {
+    font-size: var(--body-font-size-l);
+  }
+
+  main .accordion .accordion-body ul,
+  main .accordion .accordion-body ol {
+    font-size: var(--body-font-size-l);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
