@@ -1,37 +1,202 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
+main .hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 400px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  overflow: hidden;
 }
 
-.hero {
-  position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
-}
-
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
-}
-
-.hero img {
-  object-fit: cover;
+main .hero picture,
+main .hero img {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+main .hero .hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  flex: 1;
+}
+
+main .hero h1 {
+  font-family: var(--heading-font-family);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--text-color);
+}
+
+main .hero p {
+  font-family: var(--body-font-family);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+  color: var(--text-color);
+}
+
+main .hero .hero-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+main .hero a.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--accent-primary);
+  color: white;
+  text-decoration: none;
+  font-family: var(--body-font-family);
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  transition: background-color var(--transition-speed) ease;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  width: fit-content;
+}
+
+main .hero a.button:hover {
+  background-color: var(--accent-secondary);
+}
+
+main .hero a.button:any-link {
+  color: white;
+}
+
+main .hero .hero-image-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--light-color);
+  order: -1;
+}
+
+main .hero .hero-image-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (width >= 600px) {
+  main .hero {
+    flex-direction: row;
+    min-height: 500px;
+    gap: 0;
+  }
+
+  main .hero .hero-image-container {
+    flex: 1;
+    order: 2;
+  }
+
+  main .hero .hero-content {
+    flex: 1;
+    gap: 1.5rem;
+    padding: 3rem 2rem;
+    justify-content: center;
+    order: 1;
+  }
+
+  main .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  main .hero p {
+    font-size: 1.125rem;
+  }
 }
 
 @media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
+  main .hero {
+    min-height: 600px;
+  }
+
+  main .hero .hero-content {
+    gap: 2rem;
+    padding: 4rem 3rem;
+  }
+
+  main .hero h1 {
+    font-size: 3.5rem;
+  }
+
+  main .hero p {
+    font-size: 1.25rem;
+    max-width: 90%;
+  }
+
+  main .hero .hero-cta {
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-direction: row;
+  }
+
+  main .hero a.button {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+  }
+}
+
+main .hero.dark {
+  background-color: var(--dark-color);
+  color: white;
+}
+
+main .hero.dark h1,
+main .hero.dark p {
+  color: white;
+}
+
+main .hero.centered {
+  text-align: center;
+  flex-direction: column;
+}
+
+main .hero.centered .hero-image-container {
+  order: -1;
+  width: 100%;
+}
+
+main .hero.centered .hero-content {
+  order: 0;
+  padding: 3rem 1rem;
+}
+
+main .hero.centered .hero-cta {
+  justify-content: center;
+}
+
+@media (width >= 900px) {
+  main .hero.centered {
+    flex-direction: column;
+  }
+
+  main .hero.centered .hero-content {
+    padding: 4rem 3rem;
+  }
+
+  main .hero.centered p {
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}
+
+main .hero.full-width {
+  min-height: 600px;
+}
+
+@media (width >= 900px) {
+  main .hero.full-width {
+    min-height: 700px;
   }
 }
