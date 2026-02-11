@@ -1,18 +1,36 @@
-export default function decorate(block) {
-  const cols = [...block.firstElementChild.children];
-  block.classList.add(`columns-${cols.length}-cols`);
+/**
+ * decorate the columns block
+ * @param {Element} block the block
+ */
+export default async function decorate(block) {
+  const rows = block.querySelectorAll(':scope > div');
 
-  // setup image columns
-  [...block.children].forEach((row) => {
-    [...row.children].forEach((col) => {
-      const pic = col.querySelector('picture');
-      if (pic) {
-        const picWrapper = pic.closest('div');
-        if (picWrapper && picWrapper.children.length === 1) {
-          // picture is only content in column
-          picWrapper.classList.add('columns-img-col');
-        }
+  // Wrap all rows in a container for layout control
+  const container = document.createElement('div');
+  container.className = 'columns-container';
+
+  rows.forEach((row) => {
+    const columns = row.querySelectorAll(':scope > div');
+    
+    // Create a row wrapper
+    const rowWrapper = document.createElement('div');
+    rowWrapper.className = 'columns-row';
+
+    columns.forEach((column) => {
+      const columnWrapper = document.createElement('div');
+      columnWrapper.className = 'column';
+
+      // Move all content from the column div into the column wrapper
+      while (column.firstChild) {
+        columnWrapper.append(column.firstChild);
       }
+
+      rowWrapper.append(columnWrapper);
     });
+
+    container.append(rowWrapper);
   });
+
+  // Replace block content with structured layout
+  block.replaceChildren(container);
 }

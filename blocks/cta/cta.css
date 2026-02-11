@@ -1,0 +1,116 @@
+main .cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding-block: 3rem;
+  padding-inline: 1rem;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  text-align: center;
+}
+
+main .cta h2 {
+  font-family: var(--heading-font-family);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+main .cta p {
+  font-family: var(--body-font-family);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 600px;
+}
+
+main .cta .button-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+main .cta .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  font-family: var(--heading-font-family);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--accent-primary);
+  border-radius: 0.25rem;
+  background-color: var(--accent-primary);
+  color: var(--dark-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  gap: 0.5rem;
+}
+
+main .cta .button:hover {
+  background-color: var(--accent-secondary);
+  border-color: var(--accent-secondary);
+  color: var(--dark-color);
+}
+
+main .cta .button.secondary {
+  background-color: transparent;
+  color: var(--accent-primary);
+}
+
+main .cta .button.secondary:hover {
+  background-color: rgb(0 217 255 / 10%);
+  color: var(--accent-secondary);
+  border-color: var(--accent-secondary);
+}
+
+@media (width >= 600px) {
+  main .cta {
+    padding-block: 4rem;
+    padding-inline: 2rem;
+    gap: 2rem;
+  }
+
+  main .cta h2 {
+    font-size: 2.5rem;
+  }
+
+  main .cta p {
+    font-size: 1.125rem;
+  }
+
+  main .cta .button {
+    padding: 1.25rem 2.5rem;
+    font-size: 1.125rem;
+  }
+}
+
+@media (width >= 900px) {
+  main .cta {
+    padding-block: 5rem;
+    padding-inline: 4rem;
+    gap: 2.5rem;
+  }
+
+  main .cta h2 {
+    font-size: 3rem;
+    max-width: 800px;
+  }
+
+  main .cta p {
+    font-size: 1.25rem;
+    max-width: 700px;
+  }
+
+  main .cta .button {
+    padding: 1.5rem 3rem;
+    font-size: 1.125rem;
+  }
+}

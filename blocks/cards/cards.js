@@ -1,17 +1,56 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 
-export default function decorate(block) {
-  /* change to ul, li */
-  const ul = document.createElement('ul');
-  [...block.children].forEach((row) => {
-    const li = document.createElement('li');
-    while (row.firstElementChild) li.append(row.firstElementChild);
-    [...li.children].forEach((div) => {
-      if (div.children.length === 1 && div.querySelector('picture')) div.className = 'cards-card-image';
-      else div.className = 'cards-card-body';
-    });
-    ul.append(li);
+/**
+ * decorate the cards block
+ * @param {Element} block the block
+ */
+export default async function decorate(block) {
+  const rows = block.querySelectorAll(':scope > div');
+
+  const cardGrid = document.createElement('div');
+  cardGrid.className = 'cards-grid';
+
+  rows.forEach((row) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const cols = row.querySelectorAll(':scope > div');
+
+    // First column: image
+    if (cols[0]) {
+      const imageCol = cols[0];
+      const img = imageCol.querySelector('img');
+
+      if (img) {
+        const picture = createOptimizedPicture(
+          img.src,
+          img.alt || 'Card image',
+          false,
+          [{ width: '400' }, { width: '750' }],
+        );
+        const cardImage = document.createElement('div');
+        cardImage.className = 'card-image';
+        cardImage.append(picture);
+        card.append(cardImage);
+      }
+    }
+
+    // Second column: content (title, description, metadata)
+    if (cols[1]) {
+      const contentCol = cols[1];
+      const cardContent = document.createElement('div');
+      cardContent.className = 'card-content';
+
+      const children = Array.from(contentCol.children);
+      children.forEach((child) => {
+        cardContent.append(child);
+      });
+
+      card.append(cardContent);
+    }
+
+    cardGrid.append(card);
   });
-  ul.querySelectorAll('picture > img').forEach((img) => img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }])));
-  block.replaceChildren(ul);
+
+  block.replaceChildren(cardGrid);
 }
